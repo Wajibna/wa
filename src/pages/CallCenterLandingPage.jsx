@@ -604,61 +604,168 @@ const StrategicVisionSection = () => {
           </div>
         </div>
       </section>
+{/* قسم "لماذا واجبنا" - تصميم حديث متحرك */}
+<div className="py-12 bg-gradient-to-b from-blue-50/60 to-white overflow-hidden relative">
+  <div className="container mx-auto px-4 max-w-2xl">
+    
+    {/* العنوان مع تأثير مميز */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="text-center mb-12"
+    >
+      <h2 className="text-3xl font-bold text-blue-800 mb-2">
+        لماذا <span className="text-blue-600">واجبنا</span>؟
+      </h2>
+      <div className="w-24 h-1 bg-gradient-to-r from-blue-400 to-indigo-400 mx-auto rounded-full"></div>
+    </motion.div>
 
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white py-20 px-4 flex items-center justify-center">
-        <div className="relative w-full max-w-3xl h-[500px] md:h-[700px] flex items-center justify-center">
-          {/* النص المركزي الثابت - أصغر حجماً */}
-          <h2 className="absolute z-10 text-2xl md:text-4xl font-bold text-center text-blue-800 bg-white/80 backdrop-blur-sm rounded-full p-4 md:p-6 shadow-lg">
-            لماذا واجبنا؟
-          </h2>
+    {/* العناصر في تخطيط شبكي مع حركة تموج */}
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative">
+      
+      {/* خطوط خلفية متحركة */}
+      <motion.div 
+        className="absolute inset-0 -z-10"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+      >
+        <svg width="100%" height="100%" className="absolute top-0 left-0">
+          <motion.path
+            d="M50,50 C150,150 250,50 350,150"
+            stroke="rgba(59, 130, 246, 0.1)"
+            strokeWidth="2"
+            fill="none"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            transition={{ duration: 2, delay: 0.5 }}
+          />
+          <motion.path
+            d="M350,150 C250,250 150,150 50,250"
+            stroke="rgba(99, 102, 241, 0.1)"
+            strokeWidth="2"
+            fill="none"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            transition={{ duration: 2, delay: 0.8 }}
+          />
+        </svg>
+      </motion.div>
 
-          {/* Container for rotating elements */}
-          <motion.div
-            className="relative w-full h-full"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          >
-            {/* العناصر الدوارة حول المركز */}
-            {whyus.map((feature, index) => {
-              const angle = (index * 360) / whyus.length;
-              const radius = window.innerWidth < 768 ? 150 : 220; // نصف القطر بناءً على حجم الشاشة
+      {whyus.map((feature, index) => (
+        <motion.div
+          key={index}
+          initial={{ opacity: 0, scale: 0.9, y: 30 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+          whileHover={{ 
+            y: -8,
+            transition: { duration: 0.3 }
+          }}
+          className="bg-white rounded-xl p-5 shadow-sm border border-blue-100 hover:shadow-md transition-all duration-300 relative overflow-hidden group"
+        >
+          {/* تأثير خلفي عند hover */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10"></div>
+          
+          {/* خط علوي ملون */}
+          <motion.div 
+            className="h-1 w-12 bg-blue-400 rounded-full mb-4"
+            initial={{ width: 0 }}
+            whileInView={{ width: 48 }}
+            transition={{ duration: 0.5, delay: index * 0.1 + 0.2 }}
+          ></motion.div>
+          
+          <div className="flex items-start">
+            {/* أيقونة متحركة */}
+            <motion.div 
+              className="text-2xl  bg-blue-100 text-blue-600 rounded-lg ml-3 group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300"
+              animate={{ 
+                rotate: [0, 5, -5, 0],
+                scale: [1, 1.05, 1]
+              }}
+              transition={{ 
+                duration: 4,
+                repeat: Infinity,
+                repeatDelay: 3
+              }}
+            >
+              {feature.icon}
+            </motion.div>
+            
+            <div>
+              <h3 className="text-lg font-semibold text-gray-800 mb-1 group-hover:text-blue-700 transition-colors duration-300">
+                {feature.title}
+              </h3>
+              <p className="text-sm text-gray-600">
+                {feature.description}
+              </p>
+            </div>
+          </div>
+          
+          {/* نقطة زخرفية */}
+          <motion.div 
+            className="absolute -bottom-2 -right-2 w-10 h-10 bg-blue-200/30 rounded-full"
+            animate={{ 
+              scale: [1, 1.2, 1],
+            }}
+            transition={{ 
+              duration: 4,
+              repeat: Infinity,
+              delay: index * 0.5
+            }}
+          ></motion.div>
+        </motion.div>
+      ))}
+    </div>
 
-              return (
-                <motion.div
-                  key={index}
-                  className={`absolute w-28 h-28 md:w-40 md:h-40 flex flex-col items-center justify-center text-center rounded-full border-2 p-2 md:p-4 ${colors[index]}`}
-                  style={{
-                    left: '50%',
-                    top: '50%',
-                    x: '-50%',
-                    y: '-50%',
-                    translateX: `${Math.cos((angle * Math.PI) / 180) * radius}px`,
-                    translateY: `${Math.sin((angle * Math.PI) / 180) * radius}px`,
-                  }}
-                  animate={{
-                    rotate: -360
-                  }}
-                  transition={{
-                    duration: 30,
-                    repeat: Infinity,
-                    ease: "linear"
-                  }}
-                  whileHover={{ scale: 1.15, zIndex: 20 }}
-                >
-                  <div className="text-3xl md:text-4xl mb-1 md:mb-2">{feature.icon}</div>
-                  <h3 className="text-xs md:text-sm font-semibold text-gray-800">
-                    {feature.title}
-                  </h3>
-                  <p className="text-xs md:text-sm text-gray-600 mt-1">
-                    {feature.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </div>
-
+    {/* عناصر زخرفية متحركة في الخلفية */}
+    <motion.div 
+      className="absolute -top-20 -left-20 w-40 h-40 bg-blue-200/20 rounded-full blur-xl -z-10"
+      animate={{ 
+        x: [0, 20, 0],
+        y: [0, 15, 0],
+      }}
+      transition={{ 
+        duration: 8,
+        repeat: Infinity
+      }}
+    ></motion.div>
+    
+    <motion.div 
+      className="absolute -bottom-20 -right-20 w-40 h-40 bg-indigo-200/20 rounded-full blur-xl -z-10"
+      animate={{ 
+        x: [0, -15, 0],
+        y: [0, -20, 0],
+      }}
+      transition={{ 
+        duration: 10,
+        repeat: Infinity,
+        delay: 1
+      }}
+    ></motion.div>
+    
+  </div>
+  <motion.div 
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ delay: 0.5, duration: 0.5 }}
+      className="mt-20 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 text-white text-center"
+    >
+      <p className="text-lg mb-6">نحن نعمل يومياً لتطوير خدماتنا وتقديم الأفضل لعملائنا</p>
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="bg-white text-blue-600 font-bold py-3 px-8 rounded-full shadow-md"
+        onClick={() => {
+          const contactSection = document.getElementById('contact');
+          contactSection?.scrollIntoView({ behavior: 'smooth' });
+        }}
+      >
+        انضم إلينا الآن
+      </motion.button>
+    </motion.div>
+  </div>
       {/* How it Works */}
       <section className="py-20 px-6 max-w-5xl mx-auto text-center" id="how-it-works">
         <h2 className="text-4xl font-bold mb-10">كيف نعمل؟</h2>
